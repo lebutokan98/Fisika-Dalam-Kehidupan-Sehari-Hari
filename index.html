@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lebu Tokan - Digital Physics Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. SETUP DASAR & CONSISTENT THEME */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #e2e8f0;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 0;
+            place-items: center;
+        }
+
+        /* Slide Container (Standard 1280x720) */
+        .slide-container {
+            align-items: center;
+            background-color: #f3f0df; /* Academic Cream */
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            font-family: 'DM Sans', sans-serif;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* 2. TYPOGRAPHY & COLORS */
+        h1, h2, h3 { 
+            font-family: 'Merriweather', serif; 
+            margin: 0; 
+            color: #005088; /* Deep Professional Blue */
+        }
+        p, li, td, th { 
+            color: #334155; 
+            font-size: 18px; 
+            line-height: 1.6; 
+        }
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 100%;
+            border-left: 8px solid #11caa0; /* Emerald Accent */
+            padding-left: 25px;
+        }
+
+        /* 3. LAYOUT SPECIFICS */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+        }
+
+        /* Tiled Layouts */
+        .tiled-content {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+        }
+        .tile {
+            background-color: #005088;
+            border-radius: 16px;
+            color: #fff;
+            flex: 1;
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .tile h3 { color: #f3f0df; margin-bottom: 15px; }
+        .tile p { color: #cbd5e1; font-size: 16px; }
+        .tile .icon { font-size: 40px; margin-bottom: 20px; color: #11caa0; }
+
+        /* Images */
+        .image-wrapper {
+            border-radius: 12px;
+            height: 100%;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid #cbd5e1;
+        }
+        .image-wrapper img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Formula Container */
+        #formula-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px dashed #005088;
+        }
+
+        /* Timeline */
+        .timeline-layout {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            padding-top: 50px;
+        }
+        .timeline-line {
+            background: #005088;
+            height: 4px;
+            left: 0;
+            position: absolute;
+            top: 100px;
+            width: 100%;
+        }
+        .timeline-item { position: relative; width: 22%; text-align: center; }
+        .timeline-dot {
+            background: #11caa0;
+            border-radius: 50%;
+            height: 24px;
+            margin: 0 auto 30px;
+            width: 24px;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Bleed Layout */
+        .bleed-image-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0;
+            align-items: start;
+        }
+        .bleed-image-layout .content-side { padding: 60px; }
+        .bleed-image-layout img { height: 720px; object-fit: cover; width: 100%; }
+
+        /* Table */
+        table { border-collapse: collapse; width: 100%; }
+        th { background-color: #005088; color: #fff; padding: 15px; text-align: left; }
+        td { border-bottom: 1px solid #cbd5e1; padding: 15px; }
+
+        /* Background Decoration */
+        .bg-decor {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(17, 202, 160, 0.1) 0%, rgba(243, 240, 223, 0) 70%);
+            z-index: 0;
+            top: -100px;
+            right: -100px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1" style="background-color: #005088; color: #f3f0df;">
+    <div class="bg-decor"></div>
+    <div style="text-align: center; z-index: 1;">
+        <h1 style="font-size: 80px; color: #f3f0df; margin-bottom: 10px;">Lebu Tokan, S.Si.</h1>
+        <p style="font-size: 32px; letter-spacing: 5px; color: #11caa0; font-weight: 500;">DIGITAL PHYSICS PORTFOLIO</p>
+        <hr style="width: 100px; border: 2px solid #11caa0; margin: 40px auto;">
+        <p style="font-size: 20px; max-width: 800px; margin: 0 auto; line-height: 1.4;">
+            Sarjana Fisika | Penulis Materi Sains | Eksplorasi Hukum Semesta dalam Kehidupan Sehari-hari
+        </p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide2">
+    <div style="text-align: center;">
+        <h2 style="font-size: 60px; margin-bottom: 20px;">I. Materi Fisika Dasar</h2>
+        <div style="width: 80px; height: 8px; background: #11caa0; margin: 0 auto;"></div>
+        <p style="margin-top: 30px; font-style: italic;">Pilar Utama dalam Memahami Mekanisme Alam Semesta</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Mekanika & Termodinamika</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div style="background: #fff; padding: 40px; border-radius: 16px; border-top: 5px solid #005088;">
+                <h3>Mekanika Klasik</h3>
+                <p>Mempelajari gerak benda dan gaya yang mempengaruhinya. Inti dari fisika teknik dan transportasi.</p>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Hukum Newton:</strong> Dasar dari seluruh dinamika.</li>
+                    <li><strong>Kinematika:</strong> Deskripsi matematis tentang gerak.</li>
+                    <li><strong>Usaha & Energi:</strong> Transformasi kapasitas kerja.</li>
+                </ul>
+                <div id="formula-container">
+                    <span style="font-family: 'Times New Roman', serif; font-size: 24px; font-style: italic; font-weight: bold; color: #005088;">F = m × a</span>
+                </div>
+            </div>
+            <div style="background: #fff; padding: 40px; border-radius: 16px; border-top: 5px solid #11caa0;">
+                <h3>Termodinamika</h3>
+                <p>Mempelajari panas, suhu, dan hubungan energi mekanik. Penting dalam mesin kalor dan sistem iklim.</p>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Hukum Ke-0:</strong> Definisi kesetimbangan termal.</li>
+                    <li><strong>Entropi:</strong> Ukuran ketidakteraturan sistem.</li>
+                    <li><strong>Kalor & Kerja:</strong> Hubungan energi internal.</li>
+                </ul>
+                <div id="formula-container">
+                    <span style="font-family: 'Times New Roman', serif; font-size: 24px; font-style: italic; font-weight: bold; color: #005088;">ΔU = Q − W</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Cabang Fisika Lanjutan</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Elektromagnetik</h3>
+                <p>Interaksi antara medan listrik dan magnet. Dasar dari listrik rumah tangga dan telekomunikasi nirkabel.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>Optika & Cahaya</h3>
+                <p>Sifat cahaya, pemantulan, dan pembiasan. Menjelaskan cara kerja mata, kacamata, hingga serat optik internet.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-atom"></i></div>
+                <h3>Fisika Modern</h3>
+                <p>Dunia kuantum dan relativitas. Menyingkap rahasia atom dan ruang-waktu yang ditemukan oleh Einstein.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5" style="background-color: #11caa0;">
+    <div style="text-align: center; color: #fff;">
+        <h2 style="font-size: 60px; color: #fff; margin-bottom: 20px;">II. Fisika dalam Keseharian</h2>
+        <div style="width: 80px; height: 8px; background: #005088; margin: 0 auto;"></div>
+        <p style="margin-top: 30px; font-weight: 500;">Sains Tidak Hanya di Lab, Tapi di Sekitar Kita</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Dinamika di Jalan Raya</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Gaya Gesek & Inersia</h3>
+                <p>Mengapa mobil tidak slip saat menikung? Atau mengapa kita terdorong ke depan saat rem mendadak?</p>
+                <div style="margin-top: 30px;">
+                    <p><strong>Gesekan Ban:</strong> Memberikan gaya sentripetal yang memungkinkan kendali.</p>
+                    <p><strong>Inersia:</strong> Sesuai Hukum I Newton, benda mempertahankan status geraknya.</p>
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/8744642651810810669" alt="Modern Sports Car">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container bleed-image-layout" id="slide7">
+    <div class="content-side">
+        <h2 class="slide-title">Termodinamika Dapur</h2>
+        <h3>Sains di Balik Memasak</h3>
+        <p>Memasak adalah serangkaian proses perpindahan energi panas yang sangat presisi:</p>
+        <ul style="margin-top: 20px;">
+            <li><strong>Konduksi:</strong> Panas dari kompor ke wajan logam.</li>
+            <li><strong>Konveksi:</strong> Pergerakan air mendidih yang berputar.</li>
+            <li><strong>Radiasi:</strong> Energi dari microwave atau bara api.</li>
+        </ul>
+        <p style="margin-top: 20px; font-style: italic;">"Tanpa hukum termodinamika, secangkir kopi panas pun tidak akan pernah ada."</p>
+    </div>
+    <img src="http://googleusercontent.com/image_collection/image_retrieval/4875062935606945500" alt="Convection Boiling Water">
+</div>
+
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Teknologi dalam Genggaman</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div style="flex: 1; text-align: center;">
+                <div class="image-wrapper" style="height: 250px; margin-bottom: 20px;">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/10473668896866973863" alt="Optics Lens">
+                </div>
+                <h3>Optik Kamera</h3>
+                <p>Lensa cembung memfokuskan cahaya ke sensor digital.</p>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <div class="image-wrapper" style="height: 250px; margin-bottom: 20px;">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8495594403801376187" alt="Smartphone Waves">
+                </div>
+                <h3>Gelombang EM</h3>
+                <p>Sinyal smartphone menggunakan spektrum elektromagnetik.</p>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <div class="image-wrapper" style="height: 250px; margin-bottom: 20px;">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/9922324258013016309" alt="Solar Panels">
+                </div>
+                <h3>Efek Fotovoltaik</h3>
+                <p>Panel surya mengubah foton cahaya menjadi aliran elektron.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Angka yang Mengatur Alam</h2>
+    <div class="content-area">
+        <div class="two-column" style="align-items: center;">
+            <div style="text-align: center;">
+                <p style="font-size: 100px; font-weight: 700; color: #11caa0; margin: 0;">299.792</p>
+                <p style="font-size: 24px; font-weight: 700;">km/detik (Cahaya)</p>
+            </div>
+            <div>
+                <h3>Konstanta Fundamental</h3>
+                <p>Alam semesta bekerja pada nilai-nilai yang sangat presisi. Sebagai fisikawan, kita menghormati angka-angka ini sebagai "bahasa" penciptaan.</p>
+                <p><strong>G:</strong> 6.674 × 10⁻¹¹ (Gravitasi)</p>
+                <p><strong>h:</strong> 6.626 × 10⁻³⁴ (Konstanta Planck)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">Perbandingan Hukum Newton</h2>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Hukum</th>
+                    <th>Nama</th>
+                    <th>Prinsip Utama</th>
+                    <th>Aplikasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Hukum I</td>
+                    <td>Inersia (Kelembaman)</td>
+                    <td>Benda diam tetap diam kecuali ada gaya luar.</td>
+                    <td>Sabuk pengaman mobil.</td>
+                </tr>
+                <tr>
+                    <td>Hukum II</td>
+                    <td>F = m.a</td>
+                    <td>Percepatan sebanding dengan gaya total.</td>
+                    <td>Akselerasi kendaraan.</td>
+                </tr>
+                <tr>
+                    <td>Hukum III</td>
+                    <td>Aksi - Reaksi</td>
+                    <td>Setiap aksi menimbulkan reaksi yang sama besar.</td>
+                    <td>Dorongan mesin roket.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">Evolusi Pemikiran Fisika</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>Klasik (Newton)</h3>
+                <p>Abad ke-17: Gravitasi dan gerak benda makro.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>Magnet (Maxwell)</h3>
+                <p>Abad ke-19: Penyatuan Listrik dan Magnetisme.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>Relatif (Einstein)</h3>
+                <p>Abad ke-20: Ruang-waktu dan Energi (E=mc²).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h3>Kuantum (Bohr)</h3>
+                <p>Abad ke-20: Sifat atom dan partikel subatomik.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide12">
+    <div class="two-column" style="align-items: center;">
+        <div class="image-wrapper" style="border-radius: 50%; width: 400px; height: 400px; margin: 0 auto; border: 4px solid #005088;">
+            <img src="https://lh3.googleusercontent.com/d/1cmBy0Zmu__6M18PJgGEpHLBRRgkd1GAL" alt="Lebu Tokan Profile">
+        </div>
+        <div>
+            <h2 style="font-size: 50px;">Mari Berdiskusi!</h2>
+            <p style="font-size: 24px; margin-bottom: 40px;">Lebu Tokan, S.Si.</p>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <p><i class="fa-solid fa-envelope" style="color: #11caa0;"></i> lebu.tokan@email.com</p>
+                <p><i class="fa-brands fa-linkedin" style="color: #11caa0;"></i> linkedin.com/in/lebutokan</p>
+                <p><i class="fa-brands fa-github" style="color: #11caa0;"></i> github.com/lebutokan</p>
+            </div>
+            <p style="margin-top: 40px; font-weight: 500; color: #005088;">"Fisika adalah seni untuk memahami cara kerja Tuhan di alam semesta."</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
